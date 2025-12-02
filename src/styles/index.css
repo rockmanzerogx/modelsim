@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  /* Tipografía */
+  --font-sans: 'Inter', sans-serif;
+
+  /* Colores de Marca (Coinciden con la versión original) */
+  --color-brand: #1193d4;
+  --color-brand-hover: #2563eb;
+  
+  /* Colores Semánticos para modo oscuro */
+  --color-bg-dark: #111618;
+  --color-bg-panel-dark: #1c2327;
+  --color-border-dark: #283339;
+}
+
+/* Configuración manual de modo oscuro.
+  Tailwind 4 soporta variantes nativas, pero mantenemos la clase 'dark' 
+  porque tu hook useTheme la inyecta en el elemento <html>.
+*/
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+/* Estilos base */
+body {
+  /* @apply permite usar utilidades de Tailwind dentro de CSS puro */
+  @apply antialiased bg-white text-gray-900 dark:bg-[#111618] dark:text-white;
+  height: 100vh;
+  overflow: hidden; /* Evita que la app tenga scrollbar global */
+}
+
+/* Utilidad para ocultar flechas en inputs numéricos (Chrome/Safari/Edge/Firefox) */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
